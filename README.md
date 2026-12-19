@@ -19,6 +19,8 @@ The compiler was created for the following purposes:
   - [Examples](#examples)
   - [Header/Import Files](#headerimport-files)
 - [Differences from the original compiler](#differences-from-the-original-compiler)
+- [Installing](#installing)
+  - [NixOS](#nixos)
 - [Building](#building)
   - [Requirements](#requirements)
 - [Testing](#testing)
@@ -187,6 +189,19 @@ This affects:
 - debug output and logs where the exact spelling matters.
 
 For normal Papyrus code this usually does not matter, because Papyrus names are case-insensitive. It matters when a string is data and your script expects that string to keep exactly the capitalization written in the `.psc` file. In that case, this compiler is more predictable than the original compiler.
+
+## Installing
+
+### NixOS
+Add this line to your flake inputs: 
+```nix
+papyrus-compiler.url = "github:russo-2025/papyrus-compiler";
+```
+And line to your `systemPackages`:
+```nix
+inputs.papyrus-compiler.packages.${system}.default
+
+```
 
 ## Building
 

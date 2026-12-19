@@ -40,39 +40,3 @@
       }) inputs.nixpkgs.legacyPackages;
     };
 }
-
-# TODO: This message bellow should ideally be in some .md file that instructs users on how to install papyrus-compiler.  
-
-/*
-Bellow we can see an approximate example of how one would install papyrus-compiler in NixOS with flakes. Please note that this is only a reference and not a fully functioning flake.
-
-{
-  description = "Example papyrus-compiler flake.nix";
-
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
-    papyrus-compiler.url = "github:russo-2025/papyrus-compiler";
-  };
-
-  outputs = { nixpkgs, papyrus-compiler, ... } @ inputs:
-    let
-      system = "x86_64-linux";
-
-      pkgs = import nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
-    in {
-      nixosConfigurations."UserName" = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs system; };
-        modules = [
-          #configuation.nix start
-          ({ config, pkgs, inputs, ... }: {
-            environment.systemPackages = with pkgs; [
-              papyrus-compiler.packages.${system}.default
-            ];
-          };)
-          #configuation.nix end
-}
-*/
-
